@@ -51,7 +51,7 @@
 | [🤖 投放监控与后台自动化](#-投放监控与-tiktok-后台自动化claude-in-chrome) | 6 | kans-vn-high-cost-low-roi-hourly · kans-ttms-cads-report-batch · tiktok-batch-budget-update · tiktok-batch-exclude-creators · tiktok-copy-adgroup-swap-creative · tiktok-creative-id-to-creator |
 | [🎬 内容：素材拆解与直播话术](#-内容素材拆解与直播话术) | 2 | video-breakdown-doc · vn-kans-script |
 | [🗂 数据清洗与飞书](#-数据清洗与飞书) | 3 | tkshop-daren-cleaning · feishu-docs · gsheet-to-feishu-base-migration |
-| [🧭 个人](#-个人) | 1 | touji-zhilu-playbook |
+| [🧭 个人](#-个人) | 3 | touji-zhilu-playbook / aoying-playbook / jinqiang-koubo |
 
 ### 📈 周报与复盘
 
@@ -111,8 +111,10 @@ C-ads（种草广告）和 TTMS 的分析与决策：看 CPCo 和 Co 人群，�
 | skill | 用途 | 配套 |
 |---|---|---|
 | [`touji-zhilu-playbook`](personal/touji-zhilu-playbook/) | 「投机之路」Telegram 频道的方法论检索（公开版只含方法论摘要，不含帖子全文） | references, scripts |
+| [`aoying-playbook`](personal/aoying-playbook/) | 用公开带单记录蒸馏的交易体检框架（统计描述，非投资建议） | — |
+| [`jinqiang-koubo`](personal/jinqiang-koubo/) | 街头观点口播稿的结构与口吻写作法（公开版不含第三方原话引文库） | references, scripts |
 
-共 21 个 skill。
+共 23 个 skill。
 
 ## 接入你自己的店铺
 
