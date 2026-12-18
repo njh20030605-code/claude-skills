@@ -1,0 +1,18 @@
+#!/bin/zsh -f
+set -eu
+export PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin
+case "${1:-}" in
+  docs|wiki|sheets|base|drive|whiteboard) ;;
+  status) shift; set -- auth status --json --verify "$@" ;;
+  *) echo '用法：feishu status 或 feishu [docs|wiki|sheets|base|drive|whiteboard] 子命令 [参数] [--as bot]' >&2; exit 2 ;;
+esac
+identity=user
+for arg in "$@"; do
+  case "$arg" in
+    --profile*) echo '请使用固定工作号' >&2; exit 2 ;;
+    --as|--as=*) identity=explicit ;;
+  esac
+done
+if [[ "$1" != auth && "$identity" == user ]]; then set -- "$@" --as user; fi
+: "${LARK_WORK_PROFILE:?请先设置 LARK_WORK_PROFILE 为已登录的工作号配置名}"
+exec lark-cli --profile "$LARK_WORK_PROFILE" "$@"

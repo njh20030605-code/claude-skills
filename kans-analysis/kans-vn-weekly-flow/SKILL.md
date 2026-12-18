@@ -560,4 +560,4 @@ kans-vn-weekly-flow/
     └── feishu_push.py     # Step 13 写入飞书（建树 + 传图 + 回读校验）
 ```
 依赖：python3 + openpyxl + matplotlib + pandas + numpy + scipy + requests；中文字体 Noto Sans CJK。
-相关技能：`kans-livestream-charts`（三张标准图的底层 common.py / PALETTE）、`feishu-docs`（飞书 API 通用读写）、`kans-vn-category-competition`（类目级店铺榜竞争数据）、`tiktok-brand-upper-funnel`（品广专项）。
+相关技能包括 `kans-livestream-charts`（直播图表）、`feishu`（飞书读写）和 `tiktok-brand-ads-analysis`（品牌广告分析）。

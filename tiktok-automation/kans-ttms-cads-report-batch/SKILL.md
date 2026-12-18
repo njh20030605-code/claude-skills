@@ -26,14 +26,14 @@ description: "在 TikTok Market Scope (TTMS) 投后结案页面用 Claude in Chr
 - 确认清单（一次问完）：
   1. **分析周期起止**：默认口径是**整月**，例：`2026-07-01 ～ 2026-07-31`。也可能是「起投日 ～ 月末」或自定义截止日。
   2. **报告命名规则**：命名要和周期口径对得上。历史用过的两种：
-     - `素材ID_起投MMDD_截止MMDD_产品名` ← **当前默认**（保留达人起投日，例 `7632306303225892116_0629_0731_Red serum`）
+     - `素材ID_起投MMDD_截止MMDD_产品名` ← **当前默认**（保留达人起投日，例 `1000000000000000030_0629_0731_Red serum`）
      - `素材ID_起投MMDD_0720_产品名`（旧口径，2026-07 上半月那批）
   3. **周期外的素材怎么办**：起投日晚于截止日的（周期非法），是跳过还是单独定周期。
   4. **改口径后旧报告怎么办**：同素材已存在旧命名/旧周期的报告，是留着并存、还是让用户自己去后台删。**删除报告永远不代做，让用户自己删。**
 - 确认结果要在收尾简报里复述一遍，方便对账。
 
 ## 前置
-- 平台页：`https://marketscope.tiktok.com/brand/report/list?accountId=7501254948374904840#/`
+- 平台页：`https://marketscope.tiktok.com/brand/report/list?accountId=1000000000000000031#/`
 - 账号：`{{广告主}}`｜`{{类目}}`（浏览器已登录）
 - 工具：优先 `mcp__claude-in-chrome__javascript_tool`（受控表单最稳）+ 少量 `computer` 截图/坐标点击。用 ToolSearch 一次性加载：`tabs_context_mcp,navigate,javascript_tool,tabs_create_mcp,read_page,computer`。
 - 先 `tabs_context_mcp{createIfEmpty:true}`，再 navigate 到列表页。**首次进列表页 body 常常是空的（只有导航栏）**，`location.reload()` 后再等 6 秒就有内容了。
@@ -78,7 +78,7 @@ description: "在 TikTok Market Scope (TTMS) 投后结案页面用 Claude in Chr
 **定位规则：目标广告组的 `MMDD` 前缀 ≈ 推广系列名里的批次日期前缀**（广告组 `0630-kady_tran-...` 可能挂在 `0629-...` 系列里，`0702-...` 可能挂在 `0630-...` 系列里，所以要就近找、找不到就进相邻批次的系列翻）。
 
 ## ⚠️ 同一素材ID会出现在多个广告组（不同起投日）
-例：`7632306303225892116` 同时有 `0629-beebong9909-Red serum-...` 和 `0703-beebong9909-Red serum-...` 两个广告组。
+例：`1000000000000000030` 同时有 `0629-beebong9909-Red serum-...` 和 `0703-beebong9909-Red serum-...` 两个广告组。
 **所以勾选校验绝不能只比素材ID，必须比广告组全名（含 MMDD 前缀）。** 从 Campaign Report 里把目标广告组的完整 `广告组名称` 带进流程，作为勾选校验的 target。
 
 ## 幂等
@@ -121,7 +121,7 @@ await window.__next(8, /\d{15,}_\d{4}_0731[^\n]*/g)
 
 5. **页内搜索框不认素材ID**：`按名称或 ID 搜索` 搜的是推广系列/广告组ID，搜素材ID 搜不到。老老实实进系列翻页找。
 
-6. **水印干扰**：页面背景水印是一串假的 19 位数字（不同账号不一样，见到过 `7614060375009969160`、`7642277009700619784`）。解析 76 开头的 19 位ID时会混进来，用「广告组名全名正则 `^\d{4}-.*-\d{18,19}`」来筛叶子节点就能天然避开水印。
+6. **水印干扰**：页面背景水印是一串假的 19 位数字（不同账号不一样，见到过 `1000000000000000032`、`1000000000000000033`）。解析 76 开头的 19 位ID时会混进来，用「广告组名全名正则 `^\d{4}-.*-\d{18,19}`」来筛叶子节点就能天然避开水印。
 
 ---
 
@@ -220,7 +220,7 @@ if(p.length)window.__fire(p.at(-1));
 ### 6) 勾选目标广告组（截图 + 坐标点击，按全名校验）
 先把目标滚到可见：
 ```js
-const t='0629-beebong9909-Red serum-BC-4千万人群包-7632306303225892116';
+const t='0629-beebong9909-Red serum-BC-4千万人群包-1000000000000000030';
 const leaf=[...document.querySelectorAll('*')].find(e=>e.children.length===0&&e.textContent.trim()===t);
 leaf.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,600));
 leaf.textContent.trim();
